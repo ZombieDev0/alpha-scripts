@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>alpha_hud</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="hud" class="off">
+
+    <!-- Minimap frame + north marker -->
+    <div id="mapFrame" class="map-frame">
+      <div id="north" class="north">N</div>
+    </div>
+
+    <!-- Status rings -->
+    <div id="rings" class="rings">
+      <div class="ring" data-key="voice">
+        <svg class="arc" viewBox="0 0 48 48"><circle class="track" cx="24" cy="24" r="21"/><circle class="bar" cx="24" cy="24" r="21" pathLength="100"/></svg>
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>
+      </div>
+      <div class="ring" data-key="health">
+        <svg class="arc" viewBox="0 0 48 48"><circle class="track" cx="24" cy="24" r="21"/><circle class="bar" cx="24" cy="24" r="21" pathLength="100"/></svg>
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      </div>
+      <div class="ring" data-key="armor">
+        <svg class="arc" viewBox="0 0 48 48"><circle class="track" cx="24" cy="24" r="21"/><circle class="bar" cx="24" cy="24" r="21" pathLength="100"/></svg>
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2L4 5v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V5l-8-3z"/></svg>
+      </div>
+      <div class="ring" data-key="hunger">
+        <svg class="arc" viewBox="0 0 48 48"><circle class="track" cx="24" cy="24" r="21"/><circle class="bar" cx="24" cy="24" r="21" pathLength="100"/></svg>
+        <svg class="icon" viewBox="0 0 24 24"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>
+      </div>
+      <div class="ring" data-key="thirst">
+        <svg class="arc" viewBox="0 0 48 48"><circle class="track" cx="24" cy="24" r="21"/><circle class="bar" cx="24" cy="24" r="21" pathLength="100"/></svg>
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0L12 2.69z"/></svg>
+      </div>
+    </div>
+
+    <!-- Speedometer (built by script.js) -->
+    <svg id="speedo" class="speedo off" viewBox="0 0 220 220" aria-label="Speedometer"></svg>
+
+    <!-- Fuel gauge (built by script.js) -->
+    <svg id="fuel" class="fuel off" viewBox="0 0 80 80" aria-label="Fuel"></svg>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

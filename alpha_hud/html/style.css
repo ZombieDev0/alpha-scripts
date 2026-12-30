@@ -1,0 +1,121 @@
+@font-face {
+  font-family: "Barlow";
+  font-weight: 700;
+  font-display: swap;
+  src: local("Barlow Bold"), url("fonts/Barlow-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Barlow";
+  font-weight: 800;
+  font-display: swap;
+  src: local("Barlow ExtraBold"), url("fonts/Barlow-ExtraBold.woff2") format("woff2");
+}
+
+:root {
+  --ink: #f4f3f4;
+  --dim: rgba(244, 243, 244, 0.28);
+  --panel: #0b0b0d;
+  --edge: #050506;
+  --red: #ff4b4b;
+  --s: 1;
+  --fx: 2vw; --fy: 70vh; --fw: 14vw; --fh: 17.6vh;
+  --font: "Barlow", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; font-family: var(--font); user-select: none; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; transition: opacity 0.2s ease; }
+#hud.off { opacity: 0; }
+.speedo.off, .fuel.off { display: none; }
+.hide { display: none !important; }
+
+/* ── Minimap frame: thick dark border hides the square minimap corners ── */
+.map-frame {
+  position: absolute;
+  left: var(--fx);
+  top: var(--fy);
+  width: var(--fw);
+  height: var(--fh);
+  border: 8px solid var(--edge);
+  border-radius: 22px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.map-frame.debug { outline: 2px dashed #ff2fb3; }
+
+.north {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--panel);
+  border: 2px solid var(--ink);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  transform: translate(-50%, -50%);
+  transition: left 0.1s linear, top 0.1s linear;
+}
+
+/* ── Rings ───────────────────────────────────────────────────────────── */
+.rings {
+  position: absolute;
+  left: var(--fx);
+  top: calc(var(--fy) + var(--fh) + 1.2vh);
+  width: var(--fw);
+  display: flex;
+  justify-content: space-between;
+}
+
+.ring {
+  position: relative;
+  width: calc(var(--fw) / 5.7);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--panel);
+  box-shadow: 0 0 0 3px var(--edge), 0 0 0 4px rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+}
+.ring .arc { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 3; }
+.ring .track { stroke: rgba(255, 255, 255, 0.14); }
+.ring .bar { stroke: var(--ink); stroke-dasharray: 100 0; transition: stroke-dasharray 0.25s ease, stroke 0.2s ease; }
+.ring .icon { position: absolute; inset: 0; margin: auto; width: 44%; height: 44%; fill: currentColor; }
+.ring.low .bar { stroke: var(--red); }
+.ring.low .icon { color: var(--red); }
+.ring.low { animation: pulse 1.4s ease-in-out infinite; }
+.ring.talking { background: #26262b; }
+.ring.talking .track { stroke: rgba(255, 255, 255, 0.5); }
+
+/* ── Speedometer + fuel ──────────────────────────────────────────────── */
+.speedo {
+  position: absolute;
+  right: 3vw;
+  bottom: 4vh;
+  width: calc(25vh * var(--s));
+  height: calc(25vh * var(--s));
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+.fuel {
+  position: absolute;
+  right: calc(3vw + 25vh * var(--s) * 0.84);
+  bottom: 3.6vh;
+  width: calc(9vh * var(--s));
+  height: calc(9vh * var(--s));
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+}
+.speedo text, .fuel text { font-family: var(--font); fill: var(--ink); }
+.needle { transform-origin: 110px 110px; transition: transform 0.08s linear; }
+.fneedle { transform-origin: 40px 40px; transition: transform 0.2s ease; }
+.ind { fill: var(--dim); stroke: none; transition: fill 0.15s ease; }
+.ind.on { fill: var(--ink); }
+.ind.warn.on { fill: var(--red); }
+.indline { stroke: var(--dim); fill: none; stroke-width: 2; transition: stroke 0.15s ease; }
+.indline.on { stroke: var(--ink); }
+
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

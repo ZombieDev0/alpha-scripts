@@ -1,0 +1,331 @@
+/* ==========================================================================
+   Alpha Interact - Modern Dark Style Radial Menu & World Interaction UI
+   ========================================================================== */
+
+:root {
+    --bg-dark-glass: rgba(11, 15, 23, 0.85);
+    --border-glass: rgba(255, 255, 255, 0.1);
+    --accent: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.4);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+html, body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: transparent;
+    font-family: var(--font-stack);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+.interact-root {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Part A: Radial Menu Overlay & Wheel
+   ========================================================================== */
+
+.radial-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(8, 11, 18, 0.45) 0%, rgba(4, 7, 12, 0.65) 100%);
+    backdrop-filter: blur(8px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    z-index: 100;
+    animation: fadeIn 0.18s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.radial-wheel {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.radial-svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Slices & Gap Styling */
+.wheel-slice {
+    fill: rgba(14, 19, 29, 0.88);
+    stroke: rgba(255, 255, 255, 0.1);
+    stroke-width: 1.5;
+    cursor: pointer;
+    transition: fill 0.15s ease, stroke 0.15s ease, filter 0.15s ease;
+}
+
+.wheel-slice:hover, .wheel-slice.highlighted {
+    fill: rgba(30, 48, 75, 0.95);
+    stroke: var(--accent);
+    stroke-width: 2.5;
+    filter: drop-shadow(0 0 12px var(--accent-glow));
+}
+
+.slice-icon {
+    fill: var(--text-secondary);
+    pointer-events: none;
+    transition: fill 0.15s ease, transform 0.15s ease;
+}
+
+.slice-text {
+    fill: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    text-anchor: middle;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    pointer-events: none;
+    transition: fill 0.15s ease;
+}
+
+.wheel-slice.highlighted ~ .slice-icon,
+.wheel-slice:hover ~ .slice-icon,
+.slice-group.highlighted .slice-icon {
+    fill: var(--accent);
+}
+
+.wheel-slice.highlighted ~ .slice-text,
+.wheel-slice:hover ~ .slice-text,
+.slice-group.highlighted .slice-text {
+    fill: #ffffff;
+    font-weight: 800;
+}
+
+/* Center Key Glyph Circle */
+.radial-center {
+    position: relative;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #090d15;
+    border: 2px solid var(--border-glass);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7), 0 0 12px rgba(56, 189, 248, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.center-glyph {
+    font-family: var(--font-mono);
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    text-shadow: 0 0 8px var(--accent-glow);
+}
+
+.center-sublabel {
+    font-size: 0.58rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    margin-top: 2px;
+}
+
+/* Bottom-Center Guidance Pill */
+.radial-bottom-pill {
+    position: absolute;
+    bottom: 3.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 0.65rem 1.6rem;
+    background: var(--bg-dark-glass);
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(20px);
+    border-radius: 9999px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.pill-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.pill-subtitle {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Part B: World Target Floating Prompt
+   ========================================================================== */
+
+.target-prompt {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transform: translate(-50%, -50%);
+    z-index: 50;
+    pointer-events: none;
+    animation: popIn 0.15s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+@keyframes popIn {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(0.85); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.target-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #090d15;
+    border: 1.5px solid var(--accent);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), 0 0 10px var(--accent-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.target-key {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.target-label-box {
+    padding: 0.45rem 0.95rem;
+    background: var(--bg-dark-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    backdrop-filter: blur(16px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.target-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   Part B: Action State Bottom-Center Pill
+   ========================================================================== */
+
+.action-state-pill {
+    position: absolute;
+    bottom: 3.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 0.85rem 1.6rem;
+    background: var(--bg-dark-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 14px;
+    backdrop-filter: blur(24px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55);
+    z-index: 40;
+    animation: slideUpIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideUpIn {
+    from { opacity: 0; transform: translate(-50%, 15px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.action-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+}
+
+.action-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.action-hints-list {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.hint-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hint-badge {
+    padding: 0.15rem 0.45rem;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.hint-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+
+.hidden {
+    display: none !important;
+}
+

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpha Interact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="interact-root" class="interact-root">
+
+        <!-- =============================================================== -->
+        <!-- Part A: Radial Player Menu (Wheel & Bottom Pill)                 -->
+        <!-- =============================================================== -->
+        <div id="radial-container" class="radial-container hidden">
+            <!-- Central Radial Wheel -->
+            <div class="radial-wheel" id="radial-wheel">
+                <!-- SVG Segments container (dynamically rendered with clean gaps) -->
+                <svg id="radial-svg" class="radial-svg" viewBox="-200 -200 400 400">
+                    <g id="wheel-slices-group"></g>
+                </svg>
+
+                <!-- Center Circle with Key Glyph -->
+                <div class="radial-center" id="radial-center">
+                    <span id="center-glyph" class="center-glyph">L</span>
+                    <span id="center-sublabel" class="center-sublabel">HOLD</span>
+                </div>
+            </div>
+
+            <!-- Bottom-Center Guidance Pill -->
+            <div class="radial-bottom-pill">
+                <span id="radial-pill-title" class="pill-title">Choose an action</span>
+                <span id="radial-pill-subtitle" class="pill-subtitle">Push the left stick toward one</span>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- Part B: World Target Floating Prompt                            -->
+        <!-- =============================================================== -->
+        <div id="target-prompt" class="target-prompt hidden">
+            <div class="target-badge">
+                <span id="target-key" class="target-key">E</span>
+            </div>
+            <div class="target-label-box">
+                <span id="target-label" class="target-label">Interact</span>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- Part B: Action State Bottom-Center Pill                         -->
+        <!-- =============================================================== -->
+        <div id="action-state-pill" class="action-state-pill hidden">
+            <div class="action-header">
+                <span class="action-dot"></span>
+                <span id="action-title" class="action-title">Holding a rope end</span>
+            </div>
+            <div id="action-hints-list" class="action-hints-list">
+                <!-- Dynamic Key Hints injected via script -->
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

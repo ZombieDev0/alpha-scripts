@@ -1,0 +1,589 @@
+:root {
+  --ink: #ffffff;
+  --ink-dim: rgba(255, 255, 255, 0.36);
+  --ink-mid: rgba(255, 255, 255, 0.65);
+  --ink-soft: rgba(255, 255, 255, 0.85);
+  --pill: #ffffff;
+  --pill-ink: #0a0b0e;
+  --glass: rgba(12, 14, 18, 0.90);
+  --glass-badge: rgba(255, 255, 255, 0.08);
+  --glass-badge-hover: rgba(255, 255, 255, 0.14);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.28);
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+  --danger-bg: rgba(239, 68, 68, 0.18);
+  --font-display: "Barlow", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: var(--font-display);
+  color: var(--ink);
+  user-select: none;
+}
+
+button, input, select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#app {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  animation: appFadeIn 0.35s ease both;
+}
+
+/* ── Cinematic Ambient Shade Overlay ─────────────────────────────────── */
+.shade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    linear-gradient(to top, rgba(6, 7, 10, 0.92) 0%, rgba(6, 7, 10, 0.55) 24%, rgba(6, 7, 10, 0.08) 48%, transparent 70%),
+    linear-gradient(to right, rgba(6, 7, 10, 0.65) 0%, rgba(6, 7, 10, 0.25) 30%, transparent 60%);
+}
+
+/* ── Character Select Container (Bottom-Left) ────────────────────────── */
+.select {
+  position: absolute;
+  left: 5vw;
+  bottom: 6vh;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 90vw;
+}
+
+/* Horizontal Character Names Wrapper & Sliding Indicator */
+.names-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.names {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px clamp(24px, 3.2vw, 56px);
+  position: relative;
+  z-index: 2;
+}
+
+.names li {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+.names button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(32px, 3.4vw, 54px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+  padding: 4px 0 8px 0;
+  transition: color 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), text-shadow 0.22s ease;
+}
+
+.names button:hover {
+  color: var(--ink-mid);
+  transform: translateY(-2px);
+}
+
+.names button.active {
+  color: var(--ink);
+  transform: translateY(0) scale(1.02);
+  transform-origin: left bottom;
+  text-shadow: 0 4px 28px rgba(255, 255, 255, 0.32);
+}
+
+.names button svg {
+  width: 0.52em;
+  height: 0.52em;
+  fill: currentColor;
+  opacity: 0.85;
+}
+
+/* Sliding Active Indicator Bar Beneath Name */
+.active-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.7);
+  transition: left 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Actions Row Under Selected Name ──────────────────────────────────── */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  animation: actionSlideIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Standalone White Hero Pill Button (Play / Create) */
+.btn-hero {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 32px 0 26px;
+  border-radius: 999px;
+  background: var(--pill);
+  color: var(--pill-ink);
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+  outline: none;
+  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.35);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background 0.15s ease, box-shadow 0.15s ease, padding 0.2s ease;
+}
+
+.btn-hero svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  transition: transform 0.15s ease;
+}
+
+.btn-hero:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(255, 255, 255, 0.55);
+}
+
+.btn-hero:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.3);
+}
+
+.btn-hero:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Meta Elements Row (Last Played & Delete) */
+.meta-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.meta-row.hidden-meta {
+  opacity: 0;
+  transform: translateX(-8px);
+  pointer-events: none;
+}
+
+/* "LAST PLAYED" Frosted Glass Chip */
+.badge-last {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--glass-badge);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  transition: background 0.2s ease;
+}
+
+.badge-last svg {
+  width: 13px;
+  height: 13px;
+  opacity: 0.75;
+}
+
+/* Frosted DELETE Button */
+.btn-del {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--glass-badge);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.btn-del svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+
+.btn-del:hover {
+  color: #ff888c;
+  background: var(--danger-bg);
+  border-color: rgba(239, 68, 68, 0.45);
+  transform: translateY(-1px);
+}
+
+.btn-del:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* ── Hints Row (Bottom) ───────────────────────────────────────────────── */
+.hints {
+  display: inline-flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-mid);
+}
+
+#app[data-input="kbd"] .hint.pad { display: none; }
+#app[data-input="pad"] .hint.kbd { display: none; }
+
+.glyph {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  color: var(--ink-soft);
+}
+
+.glyph.a {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 50%;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ── Glass Modal Panels (Creator & Delete Confirm) ────────────────────── */
+.panel {
+  position: absolute;
+  left: 5vw;
+  bottom: 6vh;
+  z-index: 25;
+  width: min(500px, 90vw);
+  padding: 32px;
+  border-radius: 26px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  animation: panelModalEnter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.panel-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--line);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.panel-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.panel-icon.danger {
+  background: var(--danger-bg);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ff888c;
+}
+
+.panel h2 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.panel .subtitle {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-mid);
+}
+
+.panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+label, legend {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+fieldset {
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input, select {
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  color-scheme: dark;
+  user-select: text;
+  outline: none;
+  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+input:focus, select:focus {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+select option {
+  background: #14161d;
+  color: var(--ink);
+}
+
+/* Gender Segmented Pill */
+.seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.seg button {
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-mid);
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.seg button.on {
+  background: var(--pill);
+  color: var(--pill-ink);
+  border-color: transparent;
+  box-shadow: 0 2px 12px rgba(255, 255, 255, 0.25);
+}
+
+.error {
+  min-height: 18px;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--danger);
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.btn-ghost, .btn-danger {
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.08);
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background: var(--danger-bg);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #ff9da1;
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.btn-ghost.on, .btn-danger.on {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Toast Messages */
+.toast {
+  position: absolute;
+  left: 50%;
+  bottom: 8vh;
+  transform: translateX(-50%);
+  z-index: 50;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(20px);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: appFadeIn 0.2s ease both;
+}
+
+/* ── Animations ───────────────────────────────────────────────────────── */
+@keyframes appFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes actionSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panelModalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
